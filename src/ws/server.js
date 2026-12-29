@@ -17,7 +17,7 @@ function broadcastJson(wss,payload){
 }
 
 export function attachWebSocketServer(server){
-    const wss = new WebSocketServer({ server ,path:'/ws',payload: 1024 * 1024 }); // 1MB payload limit
+    const wss = new WebSocketServer({ server ,path:'/ws',maxPayload: 1024 * 1024 }); // 1MB payload limit
 
     wss.on('connection', (socket) => {
         socket.isAlive = true;
