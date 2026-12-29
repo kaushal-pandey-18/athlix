@@ -44,6 +44,10 @@ matchRouter.post('/', async (req, res) => {
             awayScore: awayScore ?? 0,
             status: getMatchStatus(startTime, endTime)
         }).returning();
+
+        if(res.app.locals.broadcastMatchUpdate){
+            res.app.locals.broadcastMatchUpdate(event);
+        }
         res.status(201).json({ data: event });
     }
     catch(e){
